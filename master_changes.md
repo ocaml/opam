@@ -19,6 +19,7 @@ users)
 ## Plugins
 
 ## Init
+  * Disable the use of `bash` scripts when `sh` is detected [#6604 @kit-ty-kate - fix #2899]
 
 ## Config report
 
