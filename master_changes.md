@@ -142,6 +142,7 @@ users)
 ## Internal: Windows
 
 ## Test
+  * Add Chimera Linux depext test in depexts jobs [#6635 @kit-ty-kate]
 
 ## Benchmarks
 
