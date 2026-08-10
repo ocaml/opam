@@ -20,6 +20,7 @@ users)
 
 ## Init
   * Disable the use of `bash` scripts when `sh` is detected [#6604 @kit-ty-kate - fix #2899]
+  * [BUG] Fix invalid PowerShell syntax in generated init scripts [@flandia]
 
 ## Config report
 
