@@ -151,6 +151,7 @@ users)
   * Add reftests for unavailability reason on unsolvable request in `unavailable-reason.test` [#7206 @NathanReb]
   * Cleanup leftovers from dual cmdliner 1.0 and 1.1 support [#7216 @kit-ty-kate]
   * Ensure that opam of the dune workspace is always used in reftests [#7247 @halbaroth]
+  * Test generated init scripts with supported shells [#7070 @flandia @rjbou]
 
 ### Engine
 
@@ -164,6 +165,7 @@ users)
   * Upgrade to the new version of GitHub issue templates [#7249 @kit-ty-kate @rjbou @dra27]
   * Use `ubuntu-24.04` instead of `ubuntu-latest` to fix breakages with newer versions of GCC [#7265 #7269 @kit-ty-kate]
   * Fix the depexts-nix run [#7267 @kit-ty-kate]
+  * Install shells as test dependencies on test jobs [#7070 @flandia @rjbou]
 
 ## Doc
   * Update the documentation about the latest opam release [#7150 #7194 @kit-ty-kate]
