@@ -12,6 +12,11 @@ post-messages:
 opam-version: "2.0"
 ### <pkg:tool.1>
 opam-version: "2.0"
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam switch create tooling --empty
 ### opam install a
 The following actions will be performed:

@@ -156,6 +156,7 @@ users)
   * Change generic `opam update` by more specific `opam update default` or specific repo [#7207 @rjbou]
 
 ### Engine
+  * No longer implicitly run `opam update default` on `<pkg:>` helper, it needs to be done explicitly in test file [#7207 @rjbou - fix #7133]
 
 ## Github Actions
   * The Hygiene workflow has been upgraded to Ubuntu 26.04 [#7052 @kit-ty-kate]

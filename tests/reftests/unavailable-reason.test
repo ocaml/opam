@@ -12,6 +12,11 @@ conflicts: ["compiler" {= "1"}]
 ### <pkg:a.1>
 opam-version: "2.0"
 depends: ["confl-with-compiler" {= "1"}]
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam switch create confl-with-compiler compiler.1
 
 <><> Installing new switch packages <><><><><><><><><><><><><><><><><><><><><><>
@@ -38,6 +43,11 @@ flags: compiler
 ### <pkg:a.1>
 opam-version: "2.0"
 depends: ["compiler" {= "2"}]
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam switch create confl-with-invariant compiler.1
 
 <><> Installing new switch packages <><><><><><><><><><><><><><><><><><><><><><>
@@ -59,6 +69,11 @@ No solution found, exiting
 ### <pkg:a.1>
 opam-version: "2.0"
 depends: ["b" {= "2"}]
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam install a.1
 [ERROR] Package conflict!
   * Missing dependency:
@@ -70,6 +85,11 @@ No solution found, exiting
 ### :IV: Unknown version
 ### <pkg:b.1>
 opam-version: "2.0"
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam install a.1
 [ERROR] Package conflict!
   * Missing dependency:
@@ -81,6 +101,11 @@ No solution found, exiting
 ### :V: Pinned
 ### <pkg:b.2>
 opam-version: "2.0"
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam pin add b 1
 b is now pinned to version 1
 
@@ -115,6 +140,11 @@ Done.
 ### <pkg:b.2>
 opam-version: "2.0"
 available: false
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam install a.1
 [ERROR] Package conflict!
   * Missing dependency:
@@ -130,6 +160,11 @@ depexts: ["paf"]
 ### OPAMNODEPEXTS=0
 ### opam-set-os dummy-success:0:0
 Added '[os-family "dummy-success:0:0" "Set through 'opam var'"]' to field global-variables in global configuration
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam install a.1
 [ERROR] Package conflict!
   * Missing dependency:
@@ -144,6 +179,11 @@ No solution found, exiting
 ### <pkg:a.1>
 opam-version: "2.0"
 depends: ["b"]
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam pin add --no-action b 1
 b is now pinned to version 1
 ### rm -r REPO/packages/b/b.1

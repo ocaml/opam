@@ -43,7 +43,6 @@ build: [ "test" "-f" "something" ]
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] synchronised from file://${BASEDIR}/REPO
-Now run 'opam upgrade' to apply any package updates.
 ### opam upgrade
 Already up-to-date.
 Nothing to do.
@@ -89,7 +88,6 @@ install: [ "test" "-f" "i-am-extra-source" ]
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] synchronised from file://${BASEDIR}/REPO
-Now run 'opam upgrade' to apply any package updates.
 ### opam upgrade
 Already up-to-date.
 Nothing to do.

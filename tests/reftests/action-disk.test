@@ -21,6 +21,12 @@ install: [
   [ "cp" "content" "%{lib}%/%{name}%/content" ]
 ]
 remove: [ "touch" "removal-file" ]
+### OPAMDEBUG=0 opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Processing: [default: loading data]
+Now run 'opam upgrade' to apply any package updates.
 ### <content>
 I'm a file
 ### <x-file>

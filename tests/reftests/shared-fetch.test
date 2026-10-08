@@ -309,6 +309,11 @@ url { src: "shared.tgz" }
 opam-version: "2.0"
 build: [ "ocaml" "shared.ml" ]
 url { src: "shared.tgz" }
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
 ### opam switch create no-hash --empty
 ### opam install bar baz
 The following actions will be performed:
