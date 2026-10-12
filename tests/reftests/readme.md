@@ -37,6 +37,8 @@ output...
   add this file as a extra-file of the given package in the `default`
   repository, i.e. in `./REPO/NAME/NAME.VERSION/files/FILENAME`. See
   `update-xf` command for `extra-files:` update.
+  - use optional argument `### <pkg[PATH]:xxx>` to specify that the given file
+    is created in `./PATH` instead of default `./REPO`
 - use `### <pin:path>` followed by the content of an opam file, to have some 
   fields automatically filled to be able to pin it without lint errors
 
