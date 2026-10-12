@@ -151,6 +151,7 @@ users)
   * Add reftests for unavailability reason on unsolvable request in `unavailable-reason.test` [#7206 @NathanReb]
   * Cleanup leftovers from dual cmdliner 1.0 and 1.1 support [#7216 @kit-ty-kate]
   * Ensure that opam of the dune workspace is always used in reftests [#7247 @halbaroth]
+  * Untie reftests test cases from previous tests (less inherited context) [#7207 @rjbou]
 
 ### Engine
 
