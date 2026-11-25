@@ -187,6 +187,7 @@ users)
 
 ## opam-core
   * `OpamCmdliner` was upgraded to version 2.1.2 [#6867 #7252 @BrianWard @kit-ty-kate]
+  * `OpamCompat.List.equal`: fix behaviour on OCaml 4.11 [#7253 @kit-ty-kate]
   * `OpamStd.Env.Name.{equal,compare}`: Improve the performance [#7086 @kit-ty-kate]
   * `OpamConsole.{pause,confirm,menu}`: Fix a deadlock on some rare platforms [#7138 @kit-ty-kate]
   * `OpamStd.Map.update`: was changed to the stdlib version which has a more flexible API and has better performances [#7130 @NathanReb - fix #4915]
