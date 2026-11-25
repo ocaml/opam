@@ -145,6 +145,7 @@ users)
   * Add reftests for unavailability reason on unsolvable request in `unavailable-reason.test` [#7206 @NathanReb]
   * Cleanup leftovers from dual cmdliner 1.0 and 1.1 support [#7216 @kit-ty-kate]
   * Ensure that opam of the dune workspace is always used in reftests [#7247 @halbaroth]
+  * Add support for running the reftests with OCaml 4.11 [#7253 @kit-ty-kate]
 
 ### Engine
 
