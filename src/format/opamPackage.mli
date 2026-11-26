@@ -194,11 +194,11 @@ module Uniset : sig
 
   val strict_union : t -> t -> Set.t
 
-  (** [inter ~on_conflit t1 t2] returns the intersection of the uniset
+  (** [inter t1 t2] returns the intersection of the uniset
       [t1] and [t2]. *)
   val inter : t -> t -> t
 
-  (** [diff ~on_conflit t1 t2] returns the diff of the uniset [t1] and [t2],
+  (** [diff t1 t2] returns the diff of the uniset [t1] and [t2],
       i.e. packages that are in [t1] and not in [t2]. *)
   val diff : t -> t -> t
 
