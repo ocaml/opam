@@ -188,6 +188,8 @@ module Uniset : sig
       When [t1] and [t2] contain a different version of a given package each,
       [conflict] is called to determine what to do.
       By default, [conflict] will choose the version from the second
+      argument.
+      This function is faster when the smaller uniset is given as second
       argument. *)
   val union :
     ?conflict:(Name.t -> Version.t -> Version.t -> Version.t option) ->

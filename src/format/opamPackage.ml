@@ -333,6 +333,7 @@ let max_version set name =
 module Graph = (OpamParallel.MakeGraph (O) : OpamParallel.GRAPH with type V.t = t)
 
 module Uniset = struct
+
   exception Multiple_versions of Name.t
 
   let multiple_versions n = raise (Multiple_versions n)
@@ -342,52 +343,37 @@ module Uniset = struct
   (** We use a [package Name.Map.t] rather than a [version Name.Map.t] here
       because packages are what we use most of the time and this saves us from
       allocating a package everytime we look up or traverse a uniset. *)
-  type t = package Name.Map.t
+  type t = Set.t
 
-  let empty = Name.Map.empty
+  let empty = Set.empty
+  let is_empty = Set.is_empty
+  let is_singleton = Set.is_singleton
+  let choose = Set.choose
+  let mem = Set.mem
+  let compare = Set.compare
 
-  let is_empty t = Name.Map.is_empty t
+  let find name t = package_of_name t name
+  let find_opt name t = package_of_name_opt t name
 
-  let is_singleton t = Name.Map.is_singleton t
+  let has_name n t = has_name t n
 
-  let compare t1 t2 =
-    Name.Map.compare (fun nv1 nv2 -> Version.compare nv1.version nv2.version) t1 t2
+  let add nv t =
+    match find nv.name t with
+    | nv' when Version.equal nv.version nv'.version -> t
+    | nv' -> Set.add nv (Set.remove nv' t)
+    | exception Not_found -> Set.add nv t
 
-  let find = Name.Map.find
-  let find_opt = Name.Map.find_opt
+  let resolve_conflict ~conflict ~old ~new_ t =
+    match conflict old.name old.version new_.version with
+    | None -> Set.remove old t
+    | Some v when Version.equal v old.version -> t
+    | Some version -> Set.add {old with version} (Set.remove old t)
 
-  let choose t = snd (Name.Map.choose t)
-
-  let has_name n t =
-    match find_opt n t with
-    | Some _ -> true
-    | None -> false
-
-  let mem nv t =
-    match find_opt nv.name t with
-    | Some nv' -> Version.equal nv.version nv'.version
-    | None -> false
-
-  let add nv t = Name.Map.add nv.name nv t
-
-  (* We use phys_equal here to avoid unnecessary allocations and most
-     importantly, to allow some functions such as Map.update to return the same
-     physical map when it's unchanged *)
-  let resolve_conflict ~conflict nv1 nv2 =
-    match conflict nv1.name nv1.version nv2.version with
-    | None -> None
-    | Some v when v == nv1.version -> Some nv1
-    | Some v when v == nv2.version -> Some nv2
-    | Some version -> Some {nv1 with version}
-
-  let add_w_conflict ~conflict nv t =
-    Name.Map.update nv.name
-      (function
-        | Some existing_nv when Version.equal nv.version existing_nv.version ->
-          Some existing_nv
-        | Some existing_nv -> resolve_conflict ~conflict existing_nv nv
-        | None -> Some nv)
-      t
+  let add_w_conflict ~conflict new_ t =
+    match find new_.name t with
+    | old when Version.equal new_.version old.version -> t
+    | old -> resolve_conflict ~conflict ~old ~new_ t
+    | exception Not_found -> Set.add new_ t
 
   let find_set name_set t =
     Name.Set.fold
@@ -398,84 +384,47 @@ module Uniset = struct
       name_set
       empty
 
-  let remove nv t =
-    Name.Map.update nv.name
-      (function
-        | None -> None
-        | Some nv' when Version.equal nv.version nv'.version -> None
-        | Some nv' -> Some nv')
-      t
+  let remove = Set.remove
 
-  let remove_name n t = Name.Map.remove n t
+  let remove_name n t =
+    match find n t with
+    | nv -> remove nv t
+    | exception Not_found -> t
 
-  let elements t = Name.Map.values t
-
-  let fold f t acc = Name.Map.fold (fun _n nv -> f nv) t acc
-
-  let iter f t = Name.Map.iter (fun _n nv -> f nv) t
-
-  let filter f t = Name.Map.filter (fun _n nv -> f nv) t
-
-  let exists f t = Name.Map.exists (fun _n nv -> f nv) t
-
-  let partition f t = Name.Map.partition (fun _n nv -> f nv) t
+  let elements = Set.elements
+  let fold = Set.fold
+  let iter = Set.iter
+  let filter = Set.filter
+  let exists = Set.exists
+  let partition = Set.partition
 
   let map ?(conflict= fun n _ _ -> multiple_versions n) f t =
     fold (fun nv acc -> add_w_conflict ~conflict (f nv) acc) t empty
 
-  let union ?(conflict= fun _ _ v2 -> Some v2) t1 t2 =
-    Name.Map.union
-      (fun _ nv1 nv2 -> resolve_conflict ~conflict nv1 nv2)
-      t1 t2
+  let union ?(conflict= fun _n _ v2 -> Some v2) t1 t2 =
+    (* Adds elements of t2 into t1 *)
+    fold (fun nv acc -> add_w_conflict ~conflict nv acc) t2 t1
 
-  let inter t1 t2 =
-    Name.Map.merge
-      (fun _n nv1 nv2 ->
-         match nv1, nv2 with
-         | None, None
-         | Some _, None
-         | None, Some _ -> None
-         | Some nv1, Some nv2 ->
-           if Version.equal nv1.version nv2.version then Some nv1
-           else None)
-      t1 t2
-
-  let diff t1 t2 =
-    Name.Map.merge
-      (fun _n nv1 nv2 ->
-         match nv1, nv2 with
-         | None, None
-         | None, Some _ -> None
-         | Some nv1, None -> Some nv1
-         | Some nv1, Some nv2 ->
-           if Version.equal nv1.version nv2.version then None
-           else Some nv1)
-      t1 t2
-
-  let union_set t set = fold Set.add t set
-
-  let set_inter t set = filter (fun nv -> Set.mem nv set) t
-
-  let set_diff t set = filter (fun nv -> not (Set.mem nv set)) t
-
-  let diff_set set t = Set.filter (fun nv -> not (mem nv t)) set
+  let inter = Set.inter
+  let diff = Set.diff
+  let union_set = Set.union
+  let set_inter = Set.inter
+  let set_diff t set = Set.diff t set
+  let diff_set set t = Set.diff set t
 
   (* Call [conflict] when there is already a package with the same name.
      Does not check that the versions differ before calling [conflict].
      Only use this when folding over data structure that ensure unicity
      of name + version, such sets or map keys. *)
-  let add_w_conflict_no_cmp ~conflict nv t =
-    Name.Map.update nv.name
-      (function
-        | None -> Some nv
-        | Some existing_nv -> resolve_conflict ~conflict existing_nv nv)
-      t
+  let add_w_conflict_no_cmp ~conflict new_ t =
+    match find new_.name t with
+    | old -> resolve_conflict ~conflict ~old ~new_ t
+    | exception Not_found -> Set.add new_ t
 
   let of_set ?(conflict=fun n _ _ -> multiple_versions n) set =
     Set.fold (add_w_conflict_no_cmp ~conflict) set empty
 
-  let to_set t =
-    Name.Map.fold (fun _name nv acc -> Set.add nv acc) t Set.empty
+  let to_set t = t
 
   let of_map ?(conflict=fun n _ _ -> multiple_versions n) map =
     Map.fold (fun nv _val acc -> add_w_conflict_no_cmp ~conflict nv acc) map empty
@@ -483,23 +432,16 @@ module Uniset = struct
   let of_list ?(conflict=fun n _ _ -> multiple_versions n) l =
     List.fold_left (fun acc nv -> add_w_conflict ~conflict nv acc) empty l
 
-  let to_list = elements
+  let to_list = Set.elements
 
-  let to_list_map f t = fold (fun nv acc -> f nv :: acc) t []
+  let to_list_map = Set.to_list_map
 
   let names t =
-    Name.Map.fold (fun n _nv acc -> Name.Set.add n acc) t Name.Set.empty
+    fold (fun nv acc -> Name.Set.add nv.name acc) t Name.Set.empty
 
-  let strict_union t1 t2 = union_set t2 (to_set t1)
+  let strict_union = Set.union
 
-  let to_string t =
-    let max_print = 100 in
-    let cardinal = Name.Map.cardinal t in
-    if cardinal > max_print then
-      Printf.sprintf "%d elements" cardinal
-    else
-      let l = fold (fun nv l -> to_string nv :: l) t [] in
-      OpamStd.List.to_string (fun x -> x) (List.rev l)
+  let to_string = Set.to_string
 
   module Op = struct
     let (++) t1 t2 = union t1 t2
