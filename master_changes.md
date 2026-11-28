@@ -104,6 +104,7 @@ users)
 ## Admin
 
 ## Opam installer
+  * [BUG] Avoid `Not_found` when parsing `man` fields in `.install` files without a valid man section suffix [#6959 @adithn875]
 
 ## State
 

@@ -3830,12 +3830,13 @@ module Dot_installSyntax = struct
         if Filename.check_suffix file ".gz"
         then Filename.chop_suffix file ".gz" else file
       in
-      let dot = String.rindex base '.' in
-      if dot < String.length base - 1 then
-        match base.[dot+1] with
-        | '1'..'8' as c -> Some (Printf.sprintf "man%c" c)
-        | _ -> None
-      else None
+      match String.rindex_opt base '.' with
+      | None -> None
+      | Some dot when dot < String.length base - 1 ->
+        (match base.[dot + 1] with
+         | '1'..'8' as c -> Some (Printf.sprintf "man%c" c)
+         | _ -> None)
+      | Some _ -> None
     in
     OpamStd.Option.Op.(
       section >>|

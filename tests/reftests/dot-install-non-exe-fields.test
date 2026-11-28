@@ -1583,7 +1583,7 @@ FILE(config)                    Read ${BASEDIR}/OPAM/config in 0.000s
 ACTION                          download_package: pkg-man.1
 ACTION                          prepare_package_source: pkg-man.1 at ${BASEDIR}/OPAM/sw-man/.opam-switch/build/pkg-man.1
 [ERROR] In ${BASEDIR}/OPAM/sw-man/.opam-switch/build/pkg-man.1/pkg-man.install:
-        Not_found [skipped]
+        man file without destination or recognised suffix [skipped]
 
 TRACK                           before install: 0 elements scanned in 0.000s
 ACTION                          Installing pkg-man.1.
@@ -1632,7 +1632,7 @@ FILE(config)                    Read ${BASEDIR}/OPAM/config in 0.000s
 ACTION                          download_package: pkg-man.1
 ACTION                          prepare_package_source: pkg-man.1 at ${BASEDIR}/OPAM/sw-man/.opam-switch/build/pkg-man.1
 [ERROR] In ${BASEDIR}/OPAM/sw-man/.opam-switch/build/pkg-man.1/pkg-man.install:
-        Not_found [skipped]
+        man file without destination or recognised suffix [skipped]
 
 TRACK                           before install: 0 elements scanned in 0.000s
 ACTION                          Installing pkg-man.1.
