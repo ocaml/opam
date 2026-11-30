@@ -163,7 +163,7 @@ module Uniset : sig
       of applying [f] to elements of [t]. [conflict] is called to determine
       what to do with conflicting versions of the same package. *)
   val map :
-    ?conflict:(package -> package -> package option) ->
+    ?conflict:(Name.t -> Version.t -> Version.t -> Version.t option) ->
     (package -> package) ->
     t ->
     t
@@ -190,7 +190,8 @@ module Uniset : sig
       By default, [conflict] will choose the version from the second
       argument. *)
   val union :
-    ?conflict: (package -> package -> package option) -> t -> t -> t
+    ?conflict:(Name.t -> Version.t -> Version.t -> Version.t option) ->
+    t -> t -> t
 
   val strict_union : t -> t -> Set.t
 
@@ -222,17 +223,20 @@ module Uniset : sig
       By default, raises [Multiple_version _] if the given set contains more
       than one version of any given package. *)
   val of_set :
-    ?conflict: (package -> package -> package option) -> Set.t -> t
+    ?conflict:(Name.t -> Version.t -> Version.t -> Version.t option) ->
+    Set.t -> t
 
   val to_set : t -> Set.t
 
   (** Same as {!of_set} but with keys of a package map. *)
   val of_map :
-    ?conflict: (package -> package -> package option) -> _ Map.t -> t
+    ?conflict:(Name.t -> Version.t -> Version.t -> Version.t option) ->
+    _ Map.t -> t
 
   (** Same as {!of_set} but with list input. *)
   val of_list :
-    ?conflict: (package -> package -> package option) -> package list -> t
+    ?conflict:(Name.t -> Version.t -> Version.t -> Version.t option) ->
+    package list -> t
 
   val to_list : t -> package list
 

@@ -370,13 +370,23 @@ module Uniset = struct
 
   let add nv t = Name.Map.add nv.name nv t
 
+  (* We use phys_equal here to avoid unnecessary allocations and most
+     importantly, to allow some functions such as Map.update to return the same
+     physical map when it's unchanged *)
+  let resolve_conflict ~conflict nv1 nv2 =
+    match conflict nv1.name nv1.version nv2.version with
+    | None -> None
+    | Some v when v == nv1.version -> Some nv1
+    | Some v when v == nv2.version -> Some nv2
+    | Some version -> Some {nv1 with version}
+
   let add_w_conflict ~conflict nv t =
     Name.Map.update nv.name
       (function
-        | Some existing_nv
-          when not (Version.equal nv.version existing_nv.version) ->
-          conflict existing_nv nv
-        | _ -> Some nv)
+        | Some existing_nv when Version.equal nv.version existing_nv.version ->
+          Some existing_nv
+        | Some existing_nv -> resolve_conflict ~conflict existing_nv nv
+        | None -> Some nv)
       t
 
   let find_set name_set t =
@@ -410,11 +420,13 @@ module Uniset = struct
 
   let partition f t = Name.Map.partition (fun _n nv -> f nv) t
 
-  let map ?(conflict= fun nv _ -> multiple_versions nv.name) f t =
+  let map ?(conflict= fun n _ _ -> multiple_versions n) f t =
     fold (fun nv acc -> add_w_conflict ~conflict (f nv) acc) t empty
 
-  let union ?(conflict= fun _ nv2 -> Some nv2) t1 t2 =
-    Name.Map.union (fun _n nv1 nv2 -> conflict nv1 nv2) t1 t2
+  let union ?(conflict= fun _ _ v2 -> Some v2) t1 t2 =
+    Name.Map.union
+      (fun _ nv1 nv2 -> resolve_conflict ~conflict nv1 nv2)
+      t1 t2
 
   let inter t1 t2 =
     Name.Map.merge
@@ -456,19 +468,19 @@ module Uniset = struct
     Name.Map.update nv.name
       (function
         | None -> Some nv
-        | Some existing_nv -> conflict existing_nv nv)
+        | Some existing_nv -> resolve_conflict ~conflict existing_nv nv)
       t
 
-  let of_set ?(conflict=fun nv _ -> multiple_versions nv.name) set =
+  let of_set ?(conflict=fun n _ _ -> multiple_versions n) set =
     Set.fold (add_w_conflict_no_cmp ~conflict) set empty
 
   let to_set t =
     Name.Map.fold (fun _name nv acc -> Set.add nv acc) t Set.empty
 
-  let of_map ?(conflict=fun nv _ -> multiple_versions nv.name) map =
+  let of_map ?(conflict=fun n _ _ -> multiple_versions n) map =
     Map.fold (fun nv _val acc -> add_w_conflict_no_cmp ~conflict nv acc) map empty
 
-  let of_list ?(conflict=fun nv _ -> multiple_versions nv.name) l =
+  let of_list ?(conflict=fun n _ _ -> multiple_versions n) l =
     List.fold_left (fun acc nv -> add_w_conflict ~conflict nv acc) empty l
 
   let to_list = elements

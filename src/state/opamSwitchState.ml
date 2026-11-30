@@ -1411,7 +1411,7 @@ module type PACKAGE_SET = sig
   val to_string : t -> string
   val fold : (package -> 'acc -> 'acc) -> t -> 'acc -> 'acc
   val to_set : t -> OpamPackage.Set.t
-  val union : ?conflict:(package -> package -> package option) -> t -> t -> t
+  val union : ?conflict:(name -> version -> version -> version option) -> t -> t -> t
   val diff : t -> t -> t
   val add : package -> t -> t
   val formula_packages : t -> OpamFormula.t -> t
@@ -1480,7 +1480,7 @@ module Make_deps_calculator(X: PACKAGE_SET) = struct
          else aux (X.union all new_deps) (X.diff new_deps all)
        in
        let deps = aux X.empty packages in
-       X.union ~conflict:(fun nv _ -> Some nv) packages deps)
+       X.union ~conflict:(fun _n v _ -> Some v) packages deps)
 
   let reverse_dependencies base st ~build ~post =
     dependencies_t base st
@@ -1574,7 +1574,7 @@ let dependencies st ~build ~post ~depopts ~installed ~unavailable packages =
 let installed_dependencies st ~build ~post ~depopts packages =
   let base =
     OpamPackage.Uniset.union
-      ~conflict:(fun _installed nv -> Some nv) st.installed packages
+      ~conflict:(fun _ _installed v -> Some v) st.installed packages
   in
   Uniset_deps.dependencies base st ~build ~post ~depopts packages
 

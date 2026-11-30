@@ -4503,7 +4503,7 @@ let lock cli =
          dependencies *)
       { st with installed =
                   OpamPackage.Uniset.union
-                    ~conflict:(fun _installed package -> Some package)
+                    ~conflict:(fun _ _installed v -> Some v)
                     st.installed packages }
     in
     let pkg_done =

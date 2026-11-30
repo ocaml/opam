@@ -1407,7 +1407,7 @@ let apply ?ask t ~requested ?print_requested ?add_roots
       solution0
   in
   let skip_uset =
-    OpamPackage.Uniset.of_map ~conflict:(fun _ nv -> Some nv) skip
+    OpamPackage.Uniset.of_map ~conflict:(fun _ _ v -> Some v) skip
   in
   if OpamSolver.solution_is_empty solution then
     (* The current state satisfies the request contraints,

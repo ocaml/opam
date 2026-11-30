@@ -444,7 +444,7 @@ let import_t ?ask ?(deps_only=false) importfile t =
 
   let pinned =
     OpamPackage.Uniset.union
-      ~conflict:(fun _from_t from_import -> Some from_import)
+      ~conflict:(fun _ _from_t from_import -> Some from_import)
       t.pinned import_sel.sel_pinned
   in
 
