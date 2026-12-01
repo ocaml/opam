@@ -1417,8 +1417,9 @@ let add_conflict_command cli =
         If a version constraint is given, the conflict only applies to \
         versions of that package matching the constraint; otherwise it \
         applies to all of its versions. The new conflict is added as an \
-        additional alternative: existing conflicts, including other entries \
-        for the same package name, are preserved. Use $(b,--packages) to \
+        additional alternative: existing conflicts for other packages are \
+        preserved. Existing conflicts for the same package are combined \
+        with the new constraint. Use $(b,--packages) to \
         restrict the modification to the listed repository packages.";
     `S Manpage.s_arguments;
     `S Manpage.s_options;
@@ -1450,15 +1451,37 @@ let add_conflict_command cli =
       | None ->
         OpamFormula.Empty
     in
-     OpamPackage.Map.iter (fun nv prefix ->
-        let opam_file = OpamRepositoryRoot.Dir.Path.opam repo_root prefix nv in
-        let opam = OpamFile.OPAM.read opam_file in
-        let conflicts0 = OpamFile.OPAM.conflicts opam in
-        let new_conflict = OpamFormula.Atom (name, cstr) in
-        let conflicts = OpamFormula.ors [ conflicts0; new_conflict ] in
-        if conflicts <> conflicts0 then
-          OpamFile.OPAM.write_with_preserved_format opam_file
-            (OpamFile.OPAM.with_conflicts conflicts opam))
+    OpamPackage.Map.iter (fun nv prefix ->
+      let opam_file = OpamRepositoryRoot.Dir.Path.opam repo_root prefix nv in
+      let opam = OpamFile.OPAM.read opam_file in
+      let conflicts0 = OpamFile.OPAM.conflicts opam in
+      let existing, other =
+        OpamFormula.ors_to_list conflicts0
+        |> List.partition (function
+            | OpamFormula.Atom (n, _) -> n = name
+            | _ -> false)
+      in
+      let conditions =
+        List.map (function
+            | OpamFormula.Atom (_, c) -> c
+            | _ -> assert false)
+          existing @ [cstr]
+      in
+      let combined =
+        if List.exists ((=) OpamFormula.Empty) conditions then
+          OpamFormula.Empty
+        else
+          let f = OpamFormula.ors conditions in
+          OpamStd.Option.default f
+            (OpamFilter.simplify_extended_version_formula f)
+      in
+      let conflicts =
+        OpamFormula.ors
+          (other @ [OpamFormula.Atom (name, combined)])
+      in
+      if conflicts <> conflicts0 then
+        OpamFile.OPAM.write_with_preserved_format opam_file
+          (OpamFile.OPAM.with_conflicts conflicts opam))
       pkg_prefixes
   in
   OpamArg.mk_command ~cli OpamArg.cli_original command ~doc ~man

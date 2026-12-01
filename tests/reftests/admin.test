@@ -559,12 +559,25 @@ lorem
 ### opam show --just-file ./packages/sed/sed.1/opam --field conflicts
 
 ### : add-conflict, with a version constraint :
-### opam admin add-conflict 'lorem>=1.2' --packages sed
+### opam admin add-conflict 'lorem>=2' --packages sed
 ### opam show --just-file ./packages/sed/sed.1/opam --field conflicts
-"lorem" {>= "1.2"}
-### opam show --just-file ./packages/non/non.1/opam --field conflicts
-lorem
+"lorem" {>= "2"}
+### : add-conflict, adding a tighter constraint :
+### opam admin add-conflict 'lorem>=3' --packages sed
+### opam show --just-file ./packages/sed/sed.1/opam --field conflicts
+"lorem" {>= "2"}
+### : add-conflict, adding an equivalent constraint :
+### opam admin add-conflict 'lorem>=2' --packages sed
+### opam show --just-file ./packages/sed/sed.1/opam --field conflicts
+"lorem" {>= "2"}
+### : add-conflict, adding a looser constraint :
+### opam admin add-conflict 'lorem>=1' --packages sed
+### opam show --just-file ./packages/sed/sed.1/opam --field conflicts
+"lorem" {>= "1"}
 ### : add-conflict, preserving an existing conflict :
+### opam admin add-conflict ipsum --packages elit
+### opam show --just-file ./packages/elit/elit.1/opam --field conflicts
+ipsum
 ### opam admin add-conflict lorem --packages elit
 ### opam show --just-file ./packages/elit/elit.1/opam --field conflicts
 ipsum, lorem
