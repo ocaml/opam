@@ -131,6 +131,7 @@ type +'lock repos_state = {
 
 } constraint 'lock = 'lock lock
 
+
 (** State of a given switch: options, available and installed packages, etc.*)
 type +'lock switch_state = {
   switch_lock: OpamSystem.lock;

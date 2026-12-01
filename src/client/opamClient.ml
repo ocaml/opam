@@ -20,11 +20,10 @@ let slog = OpamConsole.slog
 (* Splits a list of atoms into the installed and uninstalled ones*)
 let get_installed_atoms t atoms =
   List.fold_left (fun (installed, not_installed) ((name, _) as atom) ->
-      match OpamPackage.Uniset.find name t.installed with
-      | nv when OpamFormula.check atom nv ->
+      match OpamPackage.Uniset.find_opt name t.installed with
+      | Some nv when OpamFormula.check atom nv ->
         (OpamPackage.Uniset.add nv installed, not_installed)
-      | _
-      | exception Not_found -> (installed, atom :: not_installed))
+      | _ -> (installed, atom :: not_installed))
     (OpamPackage.Uniset.empty,[]) atoms
 
 (* Check atoms for pinned packages, and update them. Returns the state that

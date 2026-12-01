@@ -1057,9 +1057,9 @@ let set_var_switch gt ?st svar value =
       OpamConsole.error_and_exit `Bad_arguments
         "%sPackage variables are read-only and \
          cannot be updated using `opam var --global`"
-        (if OpamPackage.Uniset.find_opt n
-            (OpamStateConfig.Switch.safe_read_selections
-               ~lock_kind:`Lock_read gt sw).sel_installed = None then
+        (if not (OpamPackage.Uniset.has_name n
+                   (OpamStateConfig.Switch.safe_read_selections
+                      ~lock_kind:`Lock_read gt sw).sel_installed) then
            Printf.sprintf "Package %s is not installed. "
              (OpamPackage.Name.to_string n)
          else "")
