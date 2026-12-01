@@ -142,7 +142,12 @@ if [ -n "$1" -a -n "${COMSPEC}" -a -x "${COMSPEC}" ] ; then
     Include="${INC_PREPEND}${Include}" \
       ./configure --prefix "$WINPREFIX" \
                   --build=$BUILD --host=$HOST \
+                  --disable-debug-runtime \
+                  --disable-debugger \
+                  --disable-instrumented-runtime \
+                  --disable-ocamldoc \
                   --disable-stdlib-manpages \
+                  --disable-ocamltest \
                   $BOOTSTRAP_EXTRA_OPTS
     for target in $BOOTSTRAP_TARGETS; do
       PATH="${PATH_PREPEND}${PREFIX}/bin:${PATH}" Lib="${LIB_PREPEND}${Lib}" Include="${INC_PREPEND}${Include}" make -j $target
@@ -153,7 +158,14 @@ if [ -n "$1" -a -n "${COMSPEC}" -a -x "${COMSPEC}" ] ; then
 else
   PREFIX=`cd .. ; pwd`/ocaml
   if [ ${GEN_CONFIG_ONLY} -eq 0 ] ; then
-    ./configure --prefix "${PREFIX}" $BOOTSTRAP_EXTRA_OPTS --disable-stdlib-manpages
+    ./configure --prefix "${PREFIX}" \
+                --disable-debug-runtime \
+                --disable-debugger \
+                --disable-instrumented-runtime \
+                --disable-ocamldoc \
+                --disable-stdlib-manpages \
+                --disable-ocamltest \
+                $BOOTSTRAP_EXTRA_OPTS
     for target in $BOOTSTRAP_TARGETS; do
       ${MAKE:-make} -j $target
     done
