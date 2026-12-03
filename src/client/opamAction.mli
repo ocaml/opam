@@ -57,7 +57,7 @@ val build_package:
 val install_package:
   rw switch_state -> ?test:bool -> ?doc:bool -> ?dev_setup:bool ->
   ?build_dir:dirname -> package ->
-  (OpamFile.Dot_config.t option, exn) either OpamProcess.job
+  (OpamFile.Dot_config.t option, exn) result OpamProcess.job
 
 (** Find out if the package source is needed for uninstall *)
 val removal_needs_download: 'a switch_state -> package -> bool
