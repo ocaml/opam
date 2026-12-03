@@ -680,7 +680,7 @@ let parallel_apply t
       let build_dir = OpamPackage.Map.find_opt nv inplace in
       (OpamAction.install_package t ~test ~doc ~dev_setup ?build_dir nv
        @@+ function
-       | Left conf ->
+       | Ok conf ->
          add_to_install nv conf;
          store_time ();
          if not OpamClientConfig.(!r.keep_build_dir) then begin
@@ -692,7 +692,7 @@ let parallel_apply t
            OpamFilename.rmdir build_dir;
          end;
          Done (`Successful (OpamPackage.Set.add nv installed, removed))
-       | Right exn ->
+       | Error exn ->
          store_time ();
          Done (`Exception exn))
     | `Remove nv ->

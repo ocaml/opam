@@ -457,8 +457,8 @@ let init cli =
         OpamConsole.error_and_exit `Bad_arguments
           "Options --no-git-location and --git-location are incompatible";
       | None, false -> None
-      | Some d, false -> Some (Left d)
-      | None, true -> Some (Right ())
+      | Some d, false -> Some (Some d)
+      | None, true -> Some None
     in
     if already_init then
       if reinit then

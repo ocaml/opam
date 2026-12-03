@@ -1247,8 +1247,8 @@ let string_of_cygwin_setup = function
   | `no -> "Path-only (and no tweaking)"
 
 let string_of_git_location_cli = function
-  | Left location -> "Using git-location=" ^ OpamFilename.Dir.to_string location
-  | Right () -> "git-location disabled via CLI"
+  | Some location -> "Using git-location=" ^ OpamFilename.Dir.to_string location
+  | None -> "git-location disabled via CLI"
 
 let initialise_msys2 root =
   let bindir = OpamSysInteract.Cygwin.bindir_for_root `Msys2 root in
@@ -1317,7 +1317,7 @@ let determine_windows_configuration ?cygwin_setup ?git_location
   let git_location =
     match git_location, OpamFile.Config.git_location config with
     | None, None -> None
-    | Some (Right ()), git_location_opamrc ->
+    | Some None, git_location_opamrc ->
       if git_location_opamrc <> None then
         OpamConsole.note
           "'--no-git-location' specified; field 'git-location' in opamrc has \
@@ -1326,8 +1326,8 @@ let determine_windows_configuration ?cygwin_setup ?git_location
     | None, Some git_location ->
       check_git_location_or_exit git_location
         "the 'git-location' field in opamrc";
-      Some (Left git_location)
-    | (Some (Left git_location)) as result, git_location_opamrc ->
+      Some (Some git_location)
+    | (Some (Some git_location)) as result, git_location_opamrc ->
       if git_location_opamrc <> None then
         OpamConsole.note
           "'--git-location' specified; field 'git-location' in opamrc has been \
@@ -1379,9 +1379,9 @@ let determine_windows_configuration ?cygwin_setup ?git_location
   (* If --git-location has been specified, apply it now *)
   let config, git_location, git_determined, git_required_from_cygwin =
     match git_location with
-    | Some (Left git_location) ->
+    | Some (Some git_location) ->
       apply_git_location config git_location, Some git_location, true, false
-    | Some (Right ()) ->
+    | Some None ->
       config, None, true, (OpamSystem.resolve_command "git.exe" = None)
     | None ->
       config, None, false, false

@@ -173,6 +173,8 @@ users)
 
 # API updates
 ## opam-client
+  * `OpamAction.install_package` changed the type of the return value to `result` instead of `OpamCompat.Either.t` [#7276 @kit-ty-kate @NathanReb]
+  * `OpamClient.{,re}init` changed the type of the optional `git_location` argument to take `dirname option` [#7276 @kit-ty-kate @NathanReb]
 
 ## opam-repository
   * `OpamGit`: git calls now will all carry git config `safe.directory=.` (current directory) [#6980 @kit-ty-kate - fix #6963]
@@ -183,9 +185,11 @@ users)
 ## opam-solver
 
 ## opam-format
+  * `OpamTypes.either` was removed [#7276 @kit-ty-kate @NathanReb]
 
 ## opam-core
   * `OpamCmdliner` was upgraded to version 2.1.2 [#6867 #7252 @BrianWard @kit-ty-kate]
+  * `OpamCompat.Either` was removed [#7276 @kit-ty-kate @NathanReb]
   * `OpamStd.Env.Name.{equal,compare}`: Improve the performance [#7086 @kit-ty-kate]
   * `OpamConsole.{pause,confirm,menu}`: Fix a deadlock on some rare platforms [#7138 @kit-ty-kate]
   * `OpamStd.Map.update`: was changed to the stdlib version which has a more flexible API and has better performances [#7130 @NathanReb - fix #4915]

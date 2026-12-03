@@ -1077,22 +1077,22 @@ let install_package t ?(test=false) ?(doc=false) ?(dev_setup=false) ?build_dir
   let install_job () =
     pre_install ()
     @@+ function
-    | Some (_, result) -> Done (Right (OpamSystem.Process_error result))
+    | Some (_, result) -> Done (Error (OpamSystem.Process_error result))
     | None ->
       run_commands commands @@| function
-      | Some e -> Right e
+      | Some e -> Error e
       | None ->
         try
           let _, process_dot_install, config = preprocess_dot_install t nv dir in
           process_dot_install ();
-          Left config
-        with e -> Right e
+          Ok config
+        with e -> Error e
   in
   let install_and_track_job () =
     pre_install ()
     @@+ function
     | Some (_, result) ->
-      Done (Right (OpamSystem.Process_error result), OpamStd.String.Map.empty)
+      Done (Error (OpamSystem.Process_error result), OpamStd.String.Map.empty)
     | None ->
       let installed_files, process_dot_install, config =
         preprocess_dot_install t nv dir
@@ -1100,7 +1100,7 @@ let install_package t ?(test=false) ?(doc=false) ?(dev_setup=false) ?build_dir
       OpamDirTrack.track_files ~prefix:switch_prefix installed_files
         (fun () -> process_dot_install () ; Done None)
       @@+ function
-      | _, changes -> Done (Left config, changes)
+      | _, changes -> Done (Ok config, changes)
   in
   let post_install status changes =
     let local =
@@ -1112,7 +1112,7 @@ let install_package t ?(test=false) ?(doc=false) ?(dev_setup=false) ?build_dir
           (OpamStd.String.Map.bindings changes)
       in
       opam_local_env_of_status (match status with
-          | Right (OpamSystem.Process_error r) -> Some r
+          | Error (OpamSystem.Process_error r) -> Some r
           | _ -> None) |>
       OpamVariable.Map.add
         (OpamVariable.of_string "installed-files")
@@ -1126,16 +1126,16 @@ let install_package t ?(test=false) ?(doc=false) ?(dev_setup=false) ?build_dir
       (List.map (fun cmd () -> mk_cmd cmd) hooks)
     @@+ fun error_post ->
     match status, error_post with
-    | Right err, _ -> Done (Right err, changes)
-    | _, Some (_cmd, r) -> Done (Right (OpamSystem.Process_error r), changes)
-    | Left config, None ->
+    | Error err, _ -> Done (Error err, changes)
+    | _, Some (_cmd, r) -> Done (Error (OpamSystem.Process_error r), changes)
+    | Ok config, None ->
       let changes =
         if has_hooks then
           OpamDirTrack.update switch_prefix changes
         else
           changes
       in
-      Done (Left config, changes)
+      Done (Ok config, changes)
   in
   let rel_meta_dir =
     OpamFilename.(Base.of_string (remove_prefix_dir switch_prefix
@@ -1149,11 +1149,11 @@ let install_package t ?(test=false) ?(doc=false) ?(dev_setup=false) ?build_dir
        install_job)
   @@+ fun (status, changes) -> post_install status changes
   @@+ function
-  | Right e, changes ->
+  | Error e, changes ->
     remove_package t ~silent:true ~changes ~build_dir:dir nv @@+ fun () ->
     OpamStd.Exn.fatal e;
-    Done (Right e)
-  | Left config, changes ->
+    Done (Error e)
+  | Ok config, changes ->
     let changes_f = OpamPath.Switch.changes root t.switch nv.name in
     if OpamStateConfig.(not !r.dryrun) then
       (log "changes recorded for %s: %a"
@@ -1181,4 +1181,4 @@ let install_package t ?(test=false) ?(doc=false) ?(dev_setup=false) ?build_dir
         OpamConsole.warning "%s claims to be a plugin but no %s file was found"
           name (OpamFilename.to_string target)
     );
-    Done (Left config)
+    Done (Ok config)
