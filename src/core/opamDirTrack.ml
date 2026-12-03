@@ -67,6 +67,11 @@ let to_summary_string t =
 (** uid, gid, perm *)
 type perms = int * int * int
 
+let perms_equal (uid, gid, perm) (uid', gid', perm') =
+  Int.equal uid uid' &&
+  Int.equal gid gid' &&
+  Int.equal perm perm'
+
 type item_value =
   | File of string
   | Dir
@@ -187,15 +192,22 @@ let track_t to_track ?(except=OpamFilename.Base.Set.empty) job_f =
         | Some _, None -> Some Removed
         | None, Some item -> Some (Added (item_digest item))
         | Some (perma, a), Some ((permb, b) as item) ->
-          if a = b then
-            if perma = permb then None
+          let perm_changed ~perma ~permb ~item =
+            if perms_equal perma permb then None
             else Some (Perm_changed (item_digest item))
-          else
+          in
           match a, b with
-          | File _, File _ | Link _, Link _
-          | Dir, Dir | Special _, Special _ ->
-            Some (Contents_changed (item_digest item))
-          | _ -> Some (Kind_changed (item_digest item)))
+          | Dir, Dir -> perm_changed ~perma ~permb ~item
+          | File a, File b | Link a, Link b ->
+            if String.equal a b
+            then perm_changed ~perma ~permb ~item
+            else Some (Contents_changed (item_digest item))
+          | Special (dev, devid), Special (dev', devid') ->
+            if Int.equal dev dev' && Int.equal devid devid'
+            then perm_changed ~perma ~permb ~item
+            else Some (Contents_changed (item_digest item))
+          | Dir, _ | File _, _ | Link _, _ | Special _, _ ->
+            Some (Kind_changed (item_digest item)))
       before after
   in
   log "after install: %a elements, %a added, scanned in %.3fs"
