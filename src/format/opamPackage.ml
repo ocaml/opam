@@ -331,3 +331,121 @@ let max_version set name =
   create name version
 
 module Graph = (OpamParallel.MakeGraph (O) : OpamParallel.GRAPH with type V.t = t)
+
+module Uniset = struct
+
+  exception Multiple_versions of Name.t
+
+  let multiple_versions n = raise (Multiple_versions n)
+
+  type package = t
+
+  (** We use a [package Name.Map.t] rather than a [version Name.Map.t] here
+      because packages are what we use most of the time and this saves us from
+      allocating a package everytime we look up or traverse a uniset. *)
+  type t = Set.t
+
+  let empty = Set.empty
+  let is_empty = Set.is_empty
+  let is_singleton = Set.is_singleton
+  let choose = Set.choose
+  let mem = Set.mem
+  let compare = Set.compare
+
+  let find name t = package_of_name t name
+  let find_opt name t = package_of_name_opt t name
+
+  let has_name n t = has_name t n
+
+  let add nv t =
+    match find nv.name t with
+    | nv' when Version.equal nv.version nv'.version -> t
+    | nv' -> Set.add nv (Set.remove nv' t)
+    | exception Not_found -> Set.add nv t
+
+  let resolve_conflict ~conflict ~old ~new_ t =
+    match conflict old.name old.version new_.version with
+    | None -> Set.remove old t
+    | Some v when Version.equal v old.version -> t
+    | Some version -> Set.add {old with version} (Set.remove old t)
+
+  let add_w_conflict ~conflict new_ t =
+    match find new_.name t with
+    | old when Version.equal new_.version old.version -> t
+    | old -> resolve_conflict ~conflict ~old ~new_ t
+    | exception Not_found -> Set.add new_ t
+
+  let find_set name_set t =
+    Name.Set.fold
+      (fun name acc ->
+         match find_opt name t with
+         | None -> acc
+         | Some nv -> add nv acc)
+      name_set
+      empty
+
+  let remove = Set.remove
+
+  let remove_name n t =
+    match find n t with
+    | nv -> remove nv t
+    | exception Not_found -> t
+
+  let elements = Set.elements
+  let fold = Set.fold
+  let iter = Set.iter
+  let filter = Set.filter
+  let exists = Set.exists
+  let partition = Set.partition
+
+  let map ?(conflict= fun n _ _ -> multiple_versions n) f t =
+    fold (fun nv acc -> add_w_conflict ~conflict (f nv) acc) t empty
+
+  let union ?(conflict= fun _n _ v2 -> Some v2) t1 t2 =
+    (* Adds elements of t2 into t1 *)
+    fold (fun nv acc -> add_w_conflict ~conflict nv acc) t2 t1
+
+  let inter = Set.inter
+  let diff = Set.diff
+  let union_set = Set.union
+  let set_inter = Set.inter
+  let set_diff t set = Set.diff t set
+  let diff_set set t = Set.diff set t
+
+  (* Call [conflict] when there is already a package with the same name.
+     Does not check that the versions differ before calling [conflict].
+     Only use this when folding over data structure that ensure unicity
+     of name + version, such sets or map keys. *)
+  let add_w_conflict_no_cmp ~conflict new_ t =
+    match find new_.name t with
+    | old -> resolve_conflict ~conflict ~old ~new_ t
+    | exception Not_found -> Set.add new_ t
+
+  let of_set ?(conflict=fun n _ _ -> multiple_versions n) set =
+    Set.fold (add_w_conflict_no_cmp ~conflict) set empty
+
+  let to_set t = t
+
+  let of_map ?(conflict=fun n _ _ -> multiple_versions n) map =
+    Map.fold (fun nv _val acc -> add_w_conflict_no_cmp ~conflict nv acc) map empty
+
+  let of_list ?(conflict=fun n _ _ -> multiple_versions n) l =
+    List.fold_left (fun acc nv -> add_w_conflict ~conflict nv acc) empty l
+
+  let to_list = Set.elements
+
+  let to_list_map = Set.to_list_map
+
+  let names t =
+    fold (fun nv acc -> Name.Set.add nv.name acc) t Name.Set.empty
+
+  let strict_union = Set.union
+
+  let to_string = Set.to_string
+
+  module Op = struct
+    let (++) t1 t2 = union t1 t2
+    let (--) = diff
+    let (%%) = inter
+  end
+end
