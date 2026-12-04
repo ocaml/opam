@@ -87,13 +87,6 @@ module Seq = struct
   include Seq
 end
 
-module Either = struct
-  (** NOTE: OCaml >= 4.12 *)
-  type ('a, 'b) t =
-    | Left of 'a
-    | Right of 'b
-end
-
 module Unix = struct
   [@@@warning "-32"]
 
