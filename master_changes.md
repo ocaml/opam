@@ -135,6 +135,7 @@ users)
 ## Internal: Windows
 
 ## Test
+  * Add support for running the library tests with OCaml < 4.13 [#7253 @kit-ty-kate]
 
 ## Benchmarks
 

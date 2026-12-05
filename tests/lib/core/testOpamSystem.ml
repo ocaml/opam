@@ -59,7 +59,7 @@ let rm_rf path =
   with Sys_error err ->
     raise (Sys_error (Printf.sprintf "Failed to remove %S (%s)" path err))
 
-let tmp = Unix.realpath (Filename.get_temp_dir_name ())
+let tmp = OpamCompat.Unix.realpath (Filename.get_temp_dir_name ())
 
 let rec with_temp_dir f =
   let s =
@@ -177,7 +177,7 @@ let test_real_path ~ctxt () =
       let d4 = d1/"d4" in
       [
         unix, create_go_rm d4 , ".", Error "No such file or directory";
-        unix, create_go_rm d4 , d4, Ok d4;
+        unix, create_go_rm d4 , d4, if Sys.ocaml_version >= "4.13" then Ok d4 else Error "No such file or directory";
         unix, create_go_rm d4 , ".."/"d1", Error "No such file or directory";
         unix, create_go_rm d4 , "d4"/".."/"d1", Error "No such file or directory";
       ]
