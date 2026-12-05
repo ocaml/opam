@@ -87,6 +87,7 @@ users)
   * Upgrade to cudf 0.11\~rc1 [#7145 @kit-ty-kate]
   * Upgrade to checkseum 0.5.4 [#7172 @kit-ty-kate]
   * Upgrade to decompress 1.6.1 [#7172 @kit-ty-kate]
+  * Speed up compiler compilation in `make cold` [#7271 @kit-ty-kate]
 
 ## Infrastructure
 
@@ -95,6 +96,7 @@ users)
   * Ensure arm32 binaries are really armhf as advertised instead of armv7 [#7120 @kit-ty-kate]
   * Enhance the release documentation with mentions of macOS 27 and IRC [#7194 @kit-ty-kate]
   * Add a missing check to the release readme [#7229 @kit-ty-kate @rjbou]
+  * Speed up compiler compilation when building the linux binaries [#7271 @kit-ty-kate]
 
 ## Install script
   * Add opam 2.6.0\~rc1 to the install scripts [#7135 @kit-ty-kate]

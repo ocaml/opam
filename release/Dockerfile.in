@@ -12,7 +12,13 @@ ADD https://github.com/ocaml/ocaml/archive/refs/tags/%OCAMLV%.tar.gz /root/
 WORKDIR /root
 RUN tar xzf %OCAMLV%.tar.gz
 WORKDIR ocaml-%OCAMLV%
-RUN ./configure -prefix /usr/local
+RUN ./configure -prefix /usr/local \
+                --disable-debug-runtime \
+                --disable-debugger \
+                --disable-instrumented-runtime \
+                --disable-ocamldoc \
+                --disable-stdlib-manpages \
+                --disable-ocamltest
 RUN make "-j$(nproc)" && make install && rm -rf /root/ocaml-%OCAMLV% /root/ocaml-%OCAMLV%.tar.gz
 
 RUN apk add patch

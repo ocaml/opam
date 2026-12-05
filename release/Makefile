@@ -125,9 +125,13 @@ build/$(HOST).env:
 	unset MAKEFLAGS MAKEOVERRIDES && \
 	  cd build/$(HOST)/ocaml-$(OCAMLV) && \
 	  ./configure --prefix "$(shell pwd)/build/$(HOST)" \
-	    --disable-debug-runtime --disable-debugger --disable-instrumented-runtime \
-	    --disable-ocamldoc --disable-stdlib-manpages --disable-ocamltest \
-	    $(EXTRA_CONFIGURE_ARGS_$(HOST_OS)) && \
+	              --disable-debug-runtime \
+	              --disable-debugger \
+	              --disable-instrumented-runtime \
+	              --disable-ocamldoc \
+	              --disable-stdlib-manpages \
+	              --disable-ocamltest \
+	              $(EXTRA_CONFIGURE_ARGS_$(HOST_OS)) && \
 	  $(MAKE) -j$(JOBS) && \
 	  $(MAKE) install
 	rm -rf build/$(HOST)/ocaml-$(OCAMLV) build/$(HOST)/$(OCAMLV).tar.gz
