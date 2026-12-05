@@ -128,6 +128,7 @@ users)
   * The vendor cmdliner was patched to allow newlines in `Error` (1.x behaviour) [#6867 @kit-ty-kate]
   * Slightly speedup unknown package and unknown version detection when displaying conflict messages [#7214 @kit-ty-kate]
   * Improve `OpamPackage`'s `has_name` and `package_of_name{,_opt}` performances [#7262 @NathanReb]
+  * Avoid redundant use of polymorphic equality in `OpamDirTrack.track_t` [#7274 @kit-ty-kate]
 
 ## Internal: Unix
   * Add explicit support for Haiku [#7138 @kit-ty-kate]
