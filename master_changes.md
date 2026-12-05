@@ -169,6 +169,8 @@ users)
   * Add an AI Policy [#7249 @kit-ty-kate @dra27 @rjbou @NathanReb]
   * Fix some typos [#7251 @CharoenwitKunna]
 
+  * Add Makefile command to convert HTML man pages to markdown with YAML header using `pandoc`.
+
 ## Security fixes
 
 # API updates
