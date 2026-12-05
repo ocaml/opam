@@ -135,6 +135,7 @@ users)
 ## Internal: Windows
 
 ## Test
+  * Add support for running the library tests with OCaml < 4.13 [#7253 @kit-ty-kate]
 
 ## Benchmarks
 
@@ -145,6 +146,7 @@ users)
   * Add reftests for unavailability reason on unsolvable request in `unavailable-reason.test` [#7206 @NathanReb]
   * Cleanup leftovers from dual cmdliner 1.0 and 1.1 support [#7216 @kit-ty-kate]
   * Ensure that opam of the dune workspace is always used in reftests [#7247 @halbaroth]
+  * Add support for running the reftests with OCaml 4.11 [#7253 @kit-ty-kate]
 
 ### Engine
 
@@ -158,6 +160,7 @@ users)
   * Upgrade to the new version of GitHub issue templates [#7249 @kit-ty-kate @rjbou @dra27]
   * Use `ubuntu-24.04` instead of `ubuntu-latest` to fix breakages with newer versions of GCC [#7265 #7269 @kit-ty-kate]
   * Fix the depexts-nix run [#7267 @kit-ty-kate]
+  * Run the testsuite with the oldest version of the compiler we support [#7253 @kit-ty-kate]
 
 ## Doc
   * Update the documentation about the latest opam release [#7150 #7194 @kit-ty-kate]
@@ -186,6 +189,7 @@ users)
 
 ## opam-core
   * `OpamCmdliner` was upgraded to version 2.1.2 [#6867 #7252 @BrianWard @kit-ty-kate]
+  * `OpamCompat.List.equal`: fix behaviour on OCaml 4.11 [#7253 @kit-ty-kate]
   * `OpamStd.Env.Name.{equal,compare}`: Improve the performance [#7086 @kit-ty-kate]
   * `OpamConsole.{pause,confirm,menu}`: Fix a deadlock on some rare platforms [#7138 @kit-ty-kate]
   * `OpamStd.Map.update`: was changed to the stdlib version which has a more flexible API and has better performances [#7130 @NathanReb - fix #4915]
