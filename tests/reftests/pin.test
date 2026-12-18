@@ -80,7 +80,7 @@ done
 ### sh add-repo.sh nip-v.1 nip-v.2 nip-v.3
 ### sh add-repo.sh nip.1 nip2.1 nip3.1
 ### sh add-repo.sh no-url.1 no-url2.1
-### opam update
+### opam update default
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] synchronised from file://${BASEDIR}/REPO

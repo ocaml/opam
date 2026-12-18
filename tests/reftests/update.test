@@ -786,7 +786,7 @@ eta.1: Missing extra-file for
 ### :IV:1: Version-equivalent rename
 ### <INCR_REPO/packages/some-pkg/some-pkg.00/opam>
 opam-version: "2.0"
-### opam update
+### opam update incremental
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [incremental] synchronised from file://${BASEDIR}/INCR_REPO
@@ -796,7 +796,7 @@ The following actions would be performed:
 === install 1 package
   - install some-pkg 00
 ### mv INCR_REPO/packages/some-pkg/some-pkg.00 INCR_REPO/packages/some-pkg/some-pkg.0
-### opam update
+### opam update incremental
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [incremental] synchronised from file://${BASEDIR}/INCR_REPO
@@ -810,7 +810,7 @@ The following actions would be performed:
 opam-version: "2.0"
 ### <INCR_REPO/packages/pkg-b/pkg-b.1.00/opam>
 opam-version: "2.0"
-### opam update
+### opam update incremental
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [incremental] synchronised from file://${BASEDIR}/INCR_REPO
@@ -822,7 +822,7 @@ The following actions would be performed:
   - install pkg-b 1.00
 ### mv INCR_REPO/packages/pkg-a/pkg-a.00 INCR_REPO/packages/pkg-a/pkg-a.0
 ### mv INCR_REPO/packages/pkg-b/pkg-b.1.00 INCR_REPO/packages/pkg-b/pkg-b.1.0
-### opam update
+### opam update incremental
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [incremental] synchronised from file://${BASEDIR}/INCR_REPO

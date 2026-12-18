@@ -30,7 +30,7 @@ foo is now pinned locally (version 1)
 Ok, foo is no longer pinned locally (version 1)
 Nothing to do.
 ### rm -rf REPO/packages/foo
-### opam update
+### opam update default
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] synchronised from file://${BASEDIR}/REPO

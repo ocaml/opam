@@ -1206,7 +1206,7 @@ trois
 ### sh hash.sh CHG krad.3
 ### rm OPAM/repo/changes.tar.gz
 ### mv changes OPAM/repo/changes
-### opam update
+### opam update 
 FILE(config)                    Read ${BASEDIR}/OPAM/config in 0.000s
 RSTATE                          LOAD-REPOSITORY-STATE @ ${BASEDIR}/OPAM
 RSTATE                          Cache found
@@ -1395,7 +1395,7 @@ cinq
 ### sh hash.sh CHG semmus.5
 ### rm -r OPAM/repo/changes
 ### mv changes OPAM/repo/
-### opam update
+### opam update changes
 FILE(config)                    Read ${BASEDIR}/OPAM/config in 0.000s
 RSTATE                          LOAD-REPOSITORY-STATE @ ${BASEDIR}/OPAM
 RSTATE                          Cache found
@@ -1435,7 +1435,7 @@ repositories: "changes" {"file://${BASEDIR}/CHG"}
 ### <CHG/packages/semmus/semmus.5/opam>
 opam-version: "2.0"
 build: true
-### opam update
+### opam update changes
 FILE(config)                    Read ${BASEDIR}/OPAM/config in 0.000s
 RSTATE                          LOAD-REPOSITORY-STATE @ ${BASEDIR}/OPAM
 RSTATE                          Cache found
@@ -1460,7 +1460,7 @@ Now run 'opam upgrade' to apply any package updates.
 ### <CHG/packages/semmus/semmus.5/opam>
 opam-version: "2.0"
 build: false
-### opam update
+### opam update changes
 FILE(config)                    Read ${BASEDIR}/OPAM/config in 0.000s
 RSTATE                          LOAD-REPOSITORY-STATE @ ${BASEDIR}/OPAM
 RSTATE                          Cache found

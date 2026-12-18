@@ -37,7 +37,7 @@ here is another extra file
 Some descr
 More descr
 ### sh url.sh REPO/packages/pkg/pkg.1/url
-### opam update
+### opam update default
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] synchronised from file://${BASEDIR}/REPO
@@ -267,7 +267,7 @@ here is another extra file
 Some descr
 More descr
 ### sh url.sh REPO/packages/pkg/pkg.1/url
-### opam update
+### opam update default
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] synchronised from file://${BASEDIR}/REPO

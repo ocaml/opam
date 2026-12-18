@@ -831,7 +831,7 @@ Done.
 ${BASEDIR}/OPAM/var-opamfile/.opam-switch/packages/test.1/opam
 ### :c: not present in the repo but installed
 ### rm REPO/packages/test/test.1/opam
-### opam update
+### opam update default
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] synchronised from file://${BASEDIR}/REPO

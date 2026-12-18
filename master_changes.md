@@ -153,6 +153,7 @@ users)
   * Ensure that opam of the dune workspace is always used in reftests [#7247 @halbaroth]
   * Untie reftests test cases from previous tests (less inherited context) [#7207 @rjbou]
   * Harmonise some tests beginnings [#7207 @rjbou]
+  * Change generic `opam update` by more specific `opam update default` or specific repo [#7207 @rjbou]
 
 ### Engine
 

@@ -426,7 +426,7 @@ bonjour
 saluton
 ### <pkg:eskape.1:good>
 hallo
-### opam update
+### opam update default
 
 <><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
 [default] no changes from file://${BASEDIR}/REPO
