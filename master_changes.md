@@ -74,6 +74,7 @@ users)
 
 ## External dependencies
   * Fix the depexts installation on `opam install --deps` when the system packages already exist in a repository [#7158 @kit-ty-kate - fix #7153]
+  * Add Chimera Linux support [#6635 @kit-ty-kate]
 
 ## Format upgrade
 
@@ -141,6 +142,7 @@ users)
 ## Internal: Windows
 
 ## Test
+  * Add Chimera Linux depext test in depexts jobs [#6635 @kit-ty-kate]
 
 ## Benchmarks
 
