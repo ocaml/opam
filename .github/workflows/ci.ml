@@ -375,7 +375,7 @@ let main_build_job ~analyse_job ~cygwin_job ?section runner start_version ~oc ~w
            {|opam list|};
            {|opam config report|};
           ]))
-    ++ only_on Windows (run "Test (reftests)" ["bash -exu .github/scripts/main/reftests.sh ${{ matrix.host }}"])
+    ++ only_on Windows (run "Test (reftests)" ["PATH='/cygdrive/c/Program Files/PowerShell/7':$PATH bash -exu .github/scripts/main/reftests.sh ${{ matrix.host }}"])
     ++ end_job f
 
 let main_test_job ~analyse_job ~build_linux_job ~build_windows_job:_ ~build_macOS_job:_ ?section runner ~oc ~workflow f =
@@ -396,8 +396,10 @@ let main_test_job ~analyse_job ~build_linux_job ~build_windows_job:_ ~build_macO
     ~matrix ~needs ("Test-" ^ name_of_platform platform)
     ++ only_on Linux (run "Update APT" ["sudo apt update"])
     ++ only_on MacOS (install_sys_packages ["coreutils"; "gpatch"; "rsync"] ~descr:"Install gnu coreutils" [MacOS])
+    ++ only_on MacOS (install_sys_packages ["fish"; "gpatch"; "rsync"; "tcsh"; "zsh"] ~descr:"Install test dependencies (shells)" [MacOS])
     ++ checkout ()
     ++ only_on Linux (run "Install bubblewrap" ["sudo apt install bubblewrap"])
+    ++ only_on Linux (install_sys_packages ["fish"; "tcsh"; "zsh"] ~descr:"Install test dependencies (shells)" [Linux])
     ++ only_on Linux (run "Disable AppArmor" ["echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns"])
     ++ cache Archives
     ++ cache OCaml platform ocamlv host
