@@ -151,8 +151,15 @@ users)
   * Add reftests for unavailability reason on unsolvable request in `unavailable-reason.test` [#7206 @NathanReb]
   * Cleanup leftovers from dual cmdliner 1.0 and 1.1 support [#7216 @kit-ty-kate]
   * Ensure that opam of the dune workspace is always used in reftests [#7247 @halbaroth]
+  * Untie reftests test cases from previous tests (less inherited context) [#7207 @rjbou]
+  * Harmonise some tests beginnings [#7207 @rjbou]
+  * Change generic `opam update` by more specific `opam update default` or specific repo [#7207 @rjbou]
 
 ### Engine
+  * No longer implicitly run `opam update default` on `<pkg:>` helper, it needs to be done explicitly in test file [#7207 @rjbou - fix #7133]
+  * No longer implicitly lookup for extra-files and update `extra-files:` with `<pkg:>` helper when defining an opam file [#7207 @rjbou]
+  * Add `update-xf [repo] [pkg]` command to update opam `extra-files:` [#7207 @rjbou]
+  * Add optional repository argument to `<pkg:>` helper to specify a different repository [#7207 @rjbou]
 
 ## Github Actions
   * The Hygiene workflow has been upgraded to Ubuntu 26.04 [#7052 @kit-ty-kate]
