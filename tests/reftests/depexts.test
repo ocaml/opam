@@ -1,11 +1,11 @@
 N0REP0
-### <pkg:a.1>
-opam-version: "2.0"
-depexts: "depext-1"
 ### OPAMNODEPEXTS=0 OPAMCONFIRMLEVEL=unsafe-yes
 ### opam-set-os dummy-failure
 Added '[os-family "dummy-failure" "Set through 'opam var'"]' to field global-variables in global configuration
 ### opam switch create test --empty
+### <pkg:a.1>
+opam-version: "2.0"
+depexts: "depext-1"
 ### :I: Erroneous package manager install is not blocking :
 ### opam install a | sed-cmd false
 The following actions will be performed:

@@ -1,4 +1,5 @@
 N0REP0
+### OPAMYES=1
 ### <pkg:a.1>
 opam-version: "2.0"
 ### <pkg:b.1>
@@ -9,7 +10,6 @@ opam-version: "2.0"
 depends: "b"
 ### <pkg:d.1>
 opam-version: "2.0"
-### OPAMYES=1
 ### # should fail with a no switch error
 ### opam tree a
 [ERROR] No switch is currently set. Please use 'opam switch' to set or install a switch

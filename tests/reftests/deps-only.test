@@ -1,4 +1,6 @@
 N0REP0
+### OPAMYES=1
+### opam switch create x --empty
 ### <pkg:foo.1>
 opam-version: "2.0"
 ### <pkg:foo.2>
@@ -16,8 +18,6 @@ depends: "bar"
 ### <pkg:truc.1>
 opam-version: "2.0"
 depopts: "foo" { < "2" }
-### OPAMYES=1
-### opam switch create x --empty
 ### OPAMSHOW=1
 ### opam install --deps-only foo
 The following actions would be performed:

@@ -1,11 +1,11 @@
 N0REP0
+### OPAMYES=1
 ### <pkg:i-am-compiler.1>
 opam-version: "2.0"
 flags: compiler
 ### <pkg:i-am-compiler.2>
 opam-version: "2.0"
 flags: compiler
-### OPAMYES=1
 ### <OPAM/config>
 opam-version: "2.0"
 repositories: "default"

@@ -1,4 +1,5 @@
 N0REP0
+### OPAMYES=1
 ### <pkg:a.1>
 opam-version: "2.0"
 flags: compiler
@@ -21,8 +22,6 @@ opam-version: "2.0"
 opam-version: "2.0"
 ### <pkg:g.1>
 opam-version: "2.0"
-### OPAMYES=1
-### OCAMLRUNPARAM=b
 ### opam switch create display --empty
 ### opam install b a
 The following actions will be performed:

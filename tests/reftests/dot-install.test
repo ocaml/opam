@@ -1,4 +1,5 @@
 N0REP0
+### OPAMYES=1
 ### <cat.ml>
 #directory "+str";;
 #load "str.cma"
@@ -64,7 +65,6 @@ hellow
 bonjour
 ### <pkg:lot-of-files.~dev:dosiero>
 saluton
-### OPAMYES=1
 ### opam switch create inst --empty
 ### OPAMPRECISETRACKING=1 OPAMDEBUGSECTIONS="TRACK ACTION" OPAMDEBUG=-1
 ### opam install nodot
