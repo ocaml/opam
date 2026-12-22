@@ -621,10 +621,11 @@ let installed_opam_opt st nv =
     OpamSwitchState.opam_opt st nv
   )
 
-let removal_needs_download st nv =
+let removal_needs_download ?(warn=true) st nv =
   match installed_opam_opt st nv with
   | None ->
-    if not (OpamFile.exists
+    if warn
+    && not (OpamFile.exists
               (OpamPath.Switch.changes st.switch_global.root st.switch nv.name))
     then
       OpamConsole.warning

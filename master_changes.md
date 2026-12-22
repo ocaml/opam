@@ -180,6 +180,7 @@ users)
 
 # API updates
 ## opam-client
+  * `OpamAction.removal_needs_download`: add a `?warn` argument to avoid displaying several times the remaining files warning [#7278 @rjbou]
 
 ## opam-repository
   * `OpamGit`: git calls now will all carry git config `safe.directory=.` (current directory) [#6980 @kit-ty-kate - fix #6963]
