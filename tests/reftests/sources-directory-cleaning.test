@@ -187,3 +187,188 @@ Done.
 ### ls OPAM/sources-dir/.opam-switch/sources
 waste
 waste-local.1
+### :II: Sources directory cleaning and reinstall
+### : Some graphs need to copy or move the source directory twice (build & remove)
+### : It happens when a package is not set as dev (not pinned and url is not http)
+### : and there is remove instructions that need sources
+### http-server
+HTTP SERVER launched
+### <makefile>
+coucou
+### tar czf archive.tgz makefile
+### <mkurl.sh>
+arch=$1
+shift
+for p in $@; do
+  file="REPO/packages/${p%.*}/$p/opam"
+  MD5=$(openssl md5 $arch.tgz | cut -d' ' -f2)
+  cat >> "$file" << EOF
+url {
+  src: "http://localhost:$HTTPSERVERPORT/$arch.tgz"
+  checksum: "md5=$MD5"
+}
+EOF
+done
+### :II:1: Simple package to reinstall
+### <pkg:simple.1>
+opam-version: "2.0"
+build: [ "test" "-f" "makefile" ]
+install: [ "test" "-f" "makefile" ]
+remove: [ "test" "-f" "makefile" ]
+### sh mkurl.sh archive simple.1
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
+### opam switch create reinstall-simple --empty
+### opam install simple | "${HTTPSERVERPORT}" -> "port"
+The following actions will be performed:
+=== install 1 package
+  - install simple 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> retrieved simple.1  (http://localhost:port/archive.tgz)
+-> installed simple.1
+Done.
+### opam reinstall simple | grep -v '# (env|output)-file' | grep -v '# context'
+The following actions will be performed:
+=== recompile 1 package
+  - recompile simple 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> retrieved simple.1  (cached)
+[WARNING] package uninstall script failed at ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile:
+          # path                 ${BASEDIR}/OPAM/reinstall-simple/.opam-switch/remove/simple.1
+          # command              ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile
+          # exit-code            1
+
+-> installed simple.1
+Done.
+### ls OPAM/reinstall-simple/.opam-switch/sources
+### :II:2: Reinstall triggered from a dependency change
+### <pkg:dep.1>
+opam-version: "2.0"
+build: [ "test" "-f" "makefile" ]
+install: [ "test" "-f" "makefile" ]
+remove: [ "test" "-f" "makefile" ]
+### <pkg:not-dep.1>
+opam-version: "2.0"
+depends: "dep"
+build: [ "test" "-f" "makefile" ]
+install: [ "test" "-f" "makefile" ]
+remove: [ "test" "-f" "makefile" ]
+### sh mkurl.sh archive dep.1 not-dep.1
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
+### opam switch create reinstall-dep --empty
+### opam install not-dep
+The following actions will be performed:
+=== install 2 packages
+  - install dep     1 [required by not-dep]
+  - install not-dep 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> retrieved dep.1, not-dep.1  (cached)
+-> installed dep.1
+-> installed not-dep.1
+Done.
+### opam reinstall dep | grep -v '# (env|output)-file' | grep -v '# context'
+The following actions will be performed:
+=== recompile 2 packages
+  - recompile dep     1
+  - recompile not-dep 1 [uses dep]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> retrieved dep.1, not-dep.1  (cached)
+-> removed   not-dep.1
+[WARNING] package uninstall script failed at ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile:
+          # path                 ${BASEDIR}/OPAM/reinstall-dep/.opam-switch/remove/dep.1
+          # command              ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile
+          # exit-code            1
+
+-> installed dep.1
+[ERROR] The compilation of not-dep.1 failed at "test -f makefile".
+
+
+
+
+<><> Error report <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
++- The following actions failed
+| - build not-dep 1
++- 
++- The following changes have been performed
+| - remove    not-dep 1
+| - recompile dep     1
++- 
+
+The former state can be restored with:
+    ${OPAM} switch import "${BASEDIR}/OPAM/reinstall-dep/.opam-switch/backup/state-today.export"
+Or you can retry to install your package selection with:
+    ${OPAM} install --restore
+# Return code 31 #
+### ls OPAM/reinstall-dep/.opam-switch/sources
+### :II:3: Reinstall triggered from a depopt
+### <pkg:not-opt.1>
+opam-version: "2.0"
+depopts: "opt"
+build: [ "test" "-f" "makefile" ]
+install: [ "test" "-f" "makefile" ]
+remove: [ "test" "-f" "makefile" ]
+### <pkg:opt.1>
+opam-version: "2.0"
+build: [ "test" "-f" "makefile" ]
+install: [ "test" "-f" "makefile" ]
+remove: [ "test" "-f" "makefile" ]
+### sh mkurl.sh archive opt.1 not-opt.1
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from file://${BASEDIR}/REPO
+Now run 'opam upgrade' to apply any package updates.
+### opam switch create reinstall-opt --empty
+### opam install not-opt | grep -v '# (env|output)-file' | grep -v '# context'
+The following actions will be performed:
+=== install 1 package
+  - install not-opt 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> retrieved not-opt.1  (cached)
+-> installed not-opt.1
+Done.
+### opam reinstall opt
+opt is not installed. Install it? [Y/n] y
+The following actions will be performed:
+=== recompile 1 package
+  - recompile not-opt 1 [uses opt]
+=== install 1 package
+  - install   opt     1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> retrieved not-opt.1, opt.1  (cached)
+-> removed   not-opt.1
+-> installed opt.1
+[ERROR] The compilation of not-opt.1 failed at "test -f makefile".
+
+
+
+
+<><> Error report <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
++- The following actions failed
+| - build not-opt 1
++- 
++- The following changes have been performed
+| - remove  not-opt 1
+| - install opt     1
++- 
+
+The former state can be restored with:
+    ${OPAM} switch import "${BASEDIR}/OPAM/reinstall-opt/.opam-switch/backup/state-today.export"
+Or you can retry to install your package selection with:
+    ${OPAM} install --restore
+# Return code 31 #
+### ls OPAM/reinstall-opt/.opam-switch/sources
+[[[Killing micro_httpd]]]
