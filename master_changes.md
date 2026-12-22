@@ -24,6 +24,7 @@ users)
 ## Config report
 
 ## Actions
+  * Fix source dir no longer available for remove action. It happens when the remove action need the source directory but it was removed by the build action. Regression from #6440 [#7278 @rjbou - fix #7250]
 
 ## Install
 

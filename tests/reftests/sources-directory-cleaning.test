@@ -238,11 +238,7 @@ The following actions will be performed:
 
 <><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 -> retrieved simple.1  (cached)
-[WARNING] package uninstall script failed at ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile:
-          # path                 ${BASEDIR}/OPAM/reinstall-simple/.opam-switch/remove/simple.1
-          # command              ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile
-          # exit-code            1
-
+-> removed   simple.1
 -> installed simple.1
 Done.
 ### ls OPAM/reinstall-simple/.opam-switch/sources
@@ -276,7 +272,7 @@ The following actions will be performed:
 -> installed dep.1
 -> installed not-dep.1
 Done.
-### opam reinstall dep | grep -v '# (env|output)-file' | grep -v '# context'
+### opam reinstall dep
 The following actions will be performed:
 === recompile 2 packages
   - recompile dep     1
@@ -285,31 +281,10 @@ The following actions will be performed:
 <><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 -> retrieved dep.1, not-dep.1  (cached)
 -> removed   not-dep.1
-[WARNING] package uninstall script failed at ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile:
-          # path                 ${BASEDIR}/OPAM/reinstall-dep/.opam-switch/remove/dep.1
-          # command              ${BASEDIR}/OPAM/opam-init/hooks/sandbox.sh remove test -f makefile
-          # exit-code            1
-
+-> removed   dep.1
 -> installed dep.1
-[ERROR] The compilation of not-dep.1 failed at "test -f makefile".
-
-
-
-
-<><> Error report <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
-+- The following actions failed
-| - build not-dep 1
-+- 
-+- The following changes have been performed
-| - remove    not-dep 1
-| - recompile dep     1
-+- 
-
-The former state can be restored with:
-    ${OPAM} switch import "${BASEDIR}/OPAM/reinstall-dep/.opam-switch/backup/state-today.export"
-Or you can retry to install your package selection with:
-    ${OPAM} install --restore
-# Return code 31 #
+-> installed not-dep.1
+Done.
 ### ls OPAM/reinstall-dep/.opam-switch/sources
 ### :II:3: Reinstall triggered from a depopt
 ### <pkg:not-opt.1>
@@ -339,6 +314,7 @@ The following actions will be performed:
 -> retrieved not-opt.1  (cached)
 -> installed not-opt.1
 Done.
+### # Error : issue #7279
 ### opam reinstall opt
 opt is not installed. Install it? [Y/n] y
 The following actions will be performed:
