@@ -535,6 +535,54 @@ let parallel_apply t
      OpamSolver.ActionGraph.Dot.output_graph oc action_graph;
      close_out oc);
 
+  let src_temp =
+    (* For each package, we check if there is & Build & a Remove action, and if
+       the remove action need a remove directory. In that case, we store the
+       last action to be able to not move the source directory at the first one
+       processing. *)
+    (* If an action needs sources, this function need to updated to handle that case *)
+    let last_actions =
+      (* The entry point to look up for actions is the remove action. It is
+         less present than build action. *)
+      let remove_actions =
+        PackageActionGraph.Topological.fold (fun v actions ->
+            match v with
+            | (`Remove nv) as act
+              when OpamAction.removal_needs_download ~warn:false t nv ->
+              OpamPackage.Map.add nv act actions
+            | _ -> actions) action_graph OpamPackage.Map.empty
+      in
+      OpamPackage.Map.filter_map (fun nv act ->
+          let find_builds =
+            fun v' acc ->
+              match v' with
+              | (`Build nv') as act' when OpamPackage.equal nv nv' -> act'::acc
+              | _ -> acc
+          in
+          let predecessors =
+            PackageActionGraph.fold_pred find_builds action_graph act []
+          in
+          let successors =
+            PackageActionGraph.fold_descendants find_builds [] action_graph act
+          in
+          match predecessors, successors with
+          | [], [] -> None
+          | _::_, [] -> Some act
+          | _, succ::_ -> Some succ
+        )
+        remove_actions
+    in
+    fun act nv ->
+      let no_need_to_keep_for_other_action =
+        match OpamPackage.Map.find_opt nv last_actions with
+        | None -> true (* not in several places *)
+        | Some act' -> PackageActionGraph.V.equal act act'
+        (* true : in several place & last *)
+        (* false : in several places & not last *)
+      in
+      OpamSwitchState.is_source_dir_temporary t nv
+      && no_need_to_keep_for_other_action
+  in
   let timings = Hashtbl.create 17 in
   (* the child job to run on each action *)
   let job ~pred action =
@@ -658,7 +706,7 @@ let parallel_apply t
       (if OpamFilename.exists_dir source_dir
        then
          (if not is_inplace then
-            (if OpamSwitchState.is_source_dir_temporary t nv then
+            (if src_temp action nv then
                OpamFilename.move_dir ~src:source_dir ~dst:build_dir
              else
                OpamFilename.copy_dir ~src:source_dir ~dst:build_dir))
@@ -702,7 +750,7 @@ let parallel_apply t
          let source_dir = source_dir nv in
          if OpamFilename.exists_dir source_dir
          then
-           (if OpamSwitchState.is_source_dir_temporary t nv then
+           (if src_temp action nv then
               OpamFilename.move_dir ~src:source_dir ~dst:d
             else
               OpamFilename.copy_dir ~src:source_dir ~dst:d)

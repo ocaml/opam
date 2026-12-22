@@ -59,8 +59,10 @@ val install_package:
   ?build_dir:dirname -> package ->
   (OpamFile.Dot_config.t option, exn) either OpamProcess.job
 
-(** Find out if the package source is needed for uninstall *)
-val removal_needs_download: 'a switch_state -> package -> bool
+(** Find out if the package source is needed for uninstall.
+    If [warn] is set to true, it displays a warning on stale files.
+    Default is true. *)
+val removal_needs_download: ?warn:bool -> 'a switch_state -> package -> bool
 
 (** Removes a package. If [changes] is unspecified, it is read from the
     package's change file. if [force] is specified, remove files marked as added

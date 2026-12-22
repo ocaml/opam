@@ -24,6 +24,7 @@ users)
 ## Config report
 
 ## Actions
+  * Fix source dir no longer available for remove action. It happens when the remove action need the source directory but it was removed by the build action. Regression from #6440 [#7278 @rjbou - fix #7250]
 
 ## Install
 
@@ -151,6 +152,7 @@ users)
   * Add reftests for unavailability reason on unsolvable request in `unavailable-reason.test` [#7206 @NathanReb]
   * Cleanup leftovers from dual cmdliner 1.0 and 1.1 support [#7216 @kit-ty-kate]
   * Ensure that opam of the dune workspace is always used in reftests [#7247 @halbaroth]
+  * Add test for reinstall with remove directory needed in source cleaning test [#7278 @rjbou]
 
 ### Engine
 
@@ -179,6 +181,7 @@ users)
 
 # API updates
 ## opam-client
+  * `OpamAction.removal_needs_download`: add a `?warn` argument to avoid displaying several times the remaining files warning [#7278 @rjbou]
 
 ## opam-repository
   * `OpamGit`: git calls now will all carry git config `safe.directory=.` (current directory) [#6980 @kit-ty-kate - fix #6963]
