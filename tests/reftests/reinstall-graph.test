@@ -1,0 +1,149 @@
+N0REP0
+### OPAMYES=1
+### :::
+### : This test explcits reinstall graphs, especially build and remove precedence
+### :I:1: Simple package to reinstall
+### <pkg:simple.1>
+opam-version: "2.0"
+### opam switch create reinstall-simple --empty
+### opam install simple
+The following actions will be performed:
+=== install 1 package
+  - install simple 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> installed simple.1
+Done.
+### opam reinstall simple --cudf simple
+The following actions will be performed:
+=== recompile 1 package
+  - recompile simple 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> removed   simple.1
+-> installed simple.1
+Done.
+### cat simple-actions-explicit.dot
+digraph G {
+  "fetch simple.1";
+  "remove simple.1";
+  "build simple.1";
+  "install simple.1";
+  
+  
+  "fetch simple.1" -> "remove simple.1";
+  "fetch simple.1" -> "build simple.1";
+  "remove simple.1" -> "install simple.1";
+  "build simple.1" -> "remove simple.1";
+  "build simple.1" -> "install simple.1";
+  
+  }
+### :I:2: Reinstall triggered from a dependency change
+### <pkg:dep.1>
+opam-version: "2.0"
+### <pkg:not-dep.1>
+opam-version: "2.0"
+depends: "dep"
+### opam update default
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] no changes from file://${BASEDIR}/REPO
+### opam switch create reinstall-dep --empty
+### opam install not-dep
+The following actions will be performed:
+=== install 2 packages
+  - install dep     1 [required by not-dep]
+  - install not-dep 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> installed dep.1
+-> installed not-dep.1
+Done.
+### opam reinstall dep --cudf dep
+The following actions will be performed:
+=== recompile 2 packages
+  - recompile dep     1
+  - recompile not-dep 1 [uses dep]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> removed   not-dep.1
+-> removed   dep.1
+-> installed dep.1
+-> installed not-dep.1
+Done.
+### cat dep-actions-explicit.dot
+digraph G {
+  "install dep.1";
+  "remove not-dep.1";
+  "fetch not-dep.1";
+  "remove dep.1";
+  "build not-dep.1";
+  "install not-dep.1";
+  "build dep.1";
+  "fetch dep.1";
+  
+  
+  "install dep.1" -> "build not-dep.1";
+  "remove not-dep.1" -> "remove dep.1";
+  "remove not-dep.1" -> "install not-dep.1";
+  "fetch not-dep.1" -> "remove not-dep.1";
+  "fetch not-dep.1" -> "build not-dep.1";
+  "remove dep.1" -> "install dep.1";
+  "build not-dep.1" -> "install not-dep.1";
+  "build dep.1" -> "remove dep.1";
+  "build dep.1" -> "remove not-dep.1";
+  "build dep.1" -> "install dep.1";
+  "fetch dep.1" -> "remove dep.1";
+  "fetch dep.1" -> "build dep.1";
+  
+  }
+### :I:3: Reinstall triggered from a depopt
+### <pkg:not-opt.1>
+opam-version: "2.0"
+depopts: "opt"
+### <pkg:opt.1>
+opam-version: "2.0"
+### opam switch create reinstall-opt --empty
+### opam install not-opt
+The following actions will be performed:
+=== install 1 package
+  - install not-opt 1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> installed not-opt.1
+Done.
+### opam install opt --cudf opt
+The following actions will be performed:
+=== recompile 1 package
+  - recompile not-opt 1 [uses opt]
+=== install 1 package
+  - install   opt     1
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-> removed   not-opt.1
+-> installed opt.1
+-> installed not-opt.1
+Done.
+### cat opt-actions-explicit.dot
+digraph G {
+  "build not-opt.1";
+  "fetch opt.1";
+  "install opt.1";
+  "build opt.1";
+  "install not-opt.1";
+  "fetch not-opt.1";
+  "remove not-opt.1";
+  
+  
+  "build not-opt.1" -> "install not-opt.1";
+  "fetch opt.1" -> "build opt.1";
+  "install opt.1" -> "build not-opt.1";
+  "build opt.1" -> "remove not-opt.1";
+  "build opt.1" -> "install opt.1";
+  "fetch not-opt.1" -> "remove not-opt.1";
+  "fetch not-opt.1" -> "build not-opt.1";
+  "remove not-opt.1" -> "install not-opt.1";
+  
+  }
+### # WIP
+### # ### sh -c "for d in xx*.dot ; do echo $d ; dot -Tpng $d > $d.png ; cp $d.png /tmp; done"
